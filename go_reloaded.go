@@ -8,7 +8,6 @@ import (
 
 func main() {
 
-	// ARGUMENT CHECK (MANDATORY)
 	if len(os.Args) != 3 {
 		fmt.Println("Usage: go run . <inputfile> <outputfile>")
 		return
@@ -25,13 +24,11 @@ func main() {
 	var low string
 	var i int
 
-	// READ INPUT FILE
 	content, err := os.ReadFile(inputFile)
 	if err != nil {
 		panic(err)
 	}
 
-	// CREATE / TRUNCATE OUTPUT FILE
 	file2, err := os.OpenFile(outputFile, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0644)
 	if err != nil {
 		panic(err)
@@ -41,7 +38,6 @@ func main() {
 	sentence2 = string(content)
 	sentence3 = SplitWhiteSpaces(sentence2)
 
-	// ===== HANDLE COMMANDS =====
 	for a := range sentence3 {
 		if a == 0 {
 			continue
@@ -110,7 +106,6 @@ func main() {
 		}
 	}
 
-	// ===== PUNCTUATION SPACING =====
 	for p, cha := range sentence3 {
 		var savecha string
 		for _, r := range cha {
@@ -133,7 +128,6 @@ func main() {
 		sentence5 += f + " "
 	}
 
-	// ===== FINAL PASS =====
 	sentence6 := SplitWhiteSpaces(sentence5)
 
 	for g, ch := range sentence6 {
@@ -148,7 +142,6 @@ func main() {
 			}
 		}
 
-		// a → an
 		if ch == "a" && g+1 < len(sentence6) && Voyelle(rune(sentence6[g+1][0])) {
 			ch = "an"
 		}
@@ -160,7 +153,6 @@ func main() {
 		}
 	}
 
-	//  WRITE RESULT
 	_, err = file2.WriteString(sentence)
 	if err != nil {
 		panic(err)
